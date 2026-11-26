@@ -1,0 +1,804 @@
+/* =========================================================
+   ALPHA BAND — MAIN STYLESHEET
+   Edit this file to change the website's appearance.
+   ========================================================= */
+
+/* 1. Theme and global styles */
+:root {
+    --navy: #101e49;
+    --navy2: #081126;
+    --amber: #e99427;
+    --amber2: #ffc36a;
+    --ink: #060914;
+    --muted: #c5c9d6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ink);
+    color: #f8f8fb;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 2. Hero section */
+.cross-light,
+.stars,
+.photo-note {
+    display: none !important;
+}
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 22px 75px;
+    background: linear-gradient(180deg, #071126 0%, #101e49 100%);
+}
+
+.hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        rgba(255, 194, 106, .08),
+        transparent 52%
+    );
+    filter: blur(16px);
+    animation: breath 8s ease-in-out infinite alternate;
+}
+
+@keyframes breath {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+/* The selected hero photograph */
+.hero-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 235, 195, .65) 0%,
+            rgba(255, 205, 135, .35) 23%,
+            rgba(255, 175, 95, .14) 42%,
+            transparent 100%
+        ),
+        url("images/hero.jpg") center center / cover no-repeat;
+}
+
+.hero-photo-placeholder:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(135deg, transparent 45%, rgba(233, 148, 39, .15)),
+        radial-gradient(ellipse at center, transparent 25%, rgba(0, 0, 0, .48) 100%);
+}
+
+.hero-photo-placeholder:after {
+    content: "";
+    position: absolute;
+    width: min(78vw, 520px);
+    aspect-ratio: 1;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 224, 175, .38) 0%,
+        rgba(255, 190, 105, .22) 30%,
+        rgba(255, 170, 75, .09) 52%,
+        transparent 72%
+    );
+    filter: blur(12px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(3, 5, 10, .15),
+        rgba(3, 5, 10, .28) 48%,
+        rgba(3, 5, 10, .82)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+
+.logo {
+    width: min(76vw, 520px);
+    height: auto;
+    filter: drop-shadow(0 0 34px rgba(233, 148, 39, .16));
+    margin: 0 auto 10px;
+}
+
+.eyebrow {
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--amber2);
+    font-size: .75rem;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: .16em;
+    font-weight: 500;
+    margin: 0;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 16px auto 26px;
+    color: #d7dbea;
+    font-size: 1.05rem;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 24px;
+    border: 1px solid rgba(255, 193, 105, .45);
+    border-radius: 50px;
+    background: rgba(12, 23, 53, .55);
+    backdrop-filter: blur(10px);
+    font-weight: 600;
+    transition: .25s;
+}
+
+.btn.primary {
+    background: var(--amber);
+    color: #17100a;
+    border-color: var(--amber);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(233, 148, 39, .18);
+}
+
+.lang {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    z-index: 5;
+    border: 1px solid #52617f;
+    border-radius: 99px;
+    padding: 8px 14px;
+    background: #0c1631;
+    color: white;
+    cursor: pointer;
+}
+
+/* 3. Shared section headings and layout */
+.section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 85px 22px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading .eyebrow {
+    font-size: .72rem;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.7rem, 4vw, 2.7rem);
+    margin: 8px 0;
+    font-weight: 500;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* 4. Social media cards */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.social {
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 11px;
+    padding: 17px;
+    border: 1px solid color-mix(in srgb, var(--platform) 65%, transparent);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--platform) 19%, #0a1021),
+        #080d19 78%
+    );
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.social:hover {
+    transform: translateY(-4px);
+    border-color: var(--platform);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--platform) 22%, transparent);
+}
+
+.social .symbol {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: 15px;
+    background: var(--platform);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.social .symbol .social-logo {
+    position: relative !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+    object-fit: contain !important;
+    display: block !important;
+    transform: none !important;
+    inset: auto !important;
+}
+
+.social strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.social small {
+    display: block;
+    margin-top: 3px;
+    font-size: .78rem;
+    color: #c5ccdc;
+}
+
+/* TikTok's white card and subtle logo glow */
+.social[href*="tiktok.com"] {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: #111 !important;
+    box-shadow: 0 0 14px rgba(255, 255, 255, .35);
+}
+
+.social[href*="tiktok.com"] .symbol {
+    background: #fff !important;
+    color: #111 !important;
+    filter: drop-shadow(2px 0 0 #25f4ee) drop-shadow(-2px 0 0 #fe2c55);
+}
+
+.social[href*="tiktok.com"] strong,
+.social[href*="tiktok.com"] small {
+    color: #111 !important;
+}
+
+
+/* 5. Memories and event cards */
+#moments {
+    padding-top: 85px;
+}
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.event {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    color: #293044;
+    border-radius: 18px;
+    border: 1px solid rgba(68, 76, 247, .12);
+    box-shadow: 0 8px 24px rgba(10, 20, 50, .10);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.event:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(10, 20, 50, .17);
+}
+
+.event-img.photo-slot {
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    padding: 0;
+    background: linear-gradient(0deg, #f7e157 0%, #e96594 100%);
+}
+
+.event-img.photo-slot:before {
+    content: none;
+}
+
+.event-img.photo-slot:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(12, 24, 62, .2));
+    pointer-events: none;
+}
+
+/* Illustrated landscape placeholder inside each event card */
+.event-img.photo-slot .landscape-section {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.landscape-section .sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #f7e157 0%, #e96594 100%);
+}
+
+.landscape-section .sun {
+    position: absolute;
+    left: 22%;
+    bottom: 36%;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    filter: drop-shadow(0 0 12px #fff);
+}
+
+.landscape-section .sun:before,
+.landscape-section .sun:after {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .2;
+}
+
+.landscape-section .hill-1,
+.landscape-section .hill-2 {
+    position: absolute;
+    border-radius: 50%;
+    background: #e6b29d;
+    right: -20%;
+    bottom: 20%;
+    width: 170px;
+    height: 45px;
+}
+
+.landscape-section .hill-2 {
+    background: #c29182;
+    right: -35%;
+    bottom: 7%;
+    height: 80px;
+}
+
+.landscape-section .ocean {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(0deg, #f1c07d, #f7da96);
+    overflow: hidden;
+}
+
+.landscape-section .reflection {
+    position: absolute;
+    background: #fff;
+    opacity: .55;
+    height: 3px;
+    border-radius: 50%;
+    width: 45px;
+    top: 18%;
+    left: 30%;
+}
+
+.landscape-section .reflection:nth-child(2) {
+    width: 70px;
+    top: 32%;
+    left: 43%;
+}
+
+.landscape-section .reflection:nth-child(3) {
+    width: 65px;
+    top: 47%;
+    right: 14%;
+}
+
+.landscape-section .reflection:nth-child(4) {
+    width: 45px;
+    top: 58%;
+    right: 30%;
+}
+
+.landscape-section .reflection:nth-child(5) {
+    width: 75px;
+    top: 70%;
+    right: 8%;
+}
+
+.landscape-section .shadow-hill-1,
+.landscape-section .shadow-hill-2 {
+    position: absolute;
+    width: 150px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f1c7a0;
+    right: -25%;
+    top: -30%;
+}
+
+.landscape-section .shadow-hill-2 {
+    width: 150px;
+    height: 80px;
+    background: #e5bb96;
+    right: -36%;
+    top: -65%;
+}
+
+.landscape-section .hill-3,
+.landscape-section .hill-4 {
+    position: absolute;
+    bottom: -28%;
+    width: 350px;
+    height: 150px;
+    border-radius: 50%;
+    background: #b77873;
+    left: -70%;
+    z-index: 2;
+}
+
+.landscape-section .hill-4 {
+    left: auto;
+    right: -80%;
+    bottom: -40%;
+    background: #a16773;
+}
+
+.landscape-section .tree {
+    position: absolute;
+    z-index: 3;
+    bottom: 18%;
+    width: 35px;
+    height: 65px;
+    border-radius: 48% 48% 10% 10%;
+    background: #a16773;
+    box-shadow: 0 30px 0 -15px #5f4b66;
+}
+
+.landscape-section .tree-1 { left: 6%; }
+.landscape-section .tree-2 { left: 28%; bottom: 13%; height: 50px; }
+.landscape-section .tree-3 { right: 6%; bottom: 12%; height: 70px; }
+
+.landscape-section .filter {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(255, 255, 255, .25), transparent 45%);
+    z-index: 4;
+}
+
+.photo-slot-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 18px;
+    gap: 7px;
+    letter-spacing: .04em;
+    color: white;
+    text-align: center;
+    z-index: 2;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+}
+
+.landscape-section .photo-slot-inner {
+    z-index: 5;
+    inset: 0;
+    justify-content: center;
+    padding: 15px;
+    text-shadow: 0 2px 7px rgba(0, 0, 0, .5);
+}
+
+.photo-slot-inner .photo-icon {
+    font-size: 2.1rem;
+    opacity: .9;
+}
+
+.photo-slot-inner span:nth-child(2) {
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .12em;
+}
+
+.photo-slot-inner small {
+    font-size: .75rem;
+    color: #fff;
+}
+.event-info {
+    padding: 19px 20px 22px;
+    background: #fff;
+    color: #26304b;
+}
+
+.event-info h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #142d65;
+}
+
+.event-date {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #444cf7;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+.event-info p {
+    margin: 8px 0 0;
+    color: #6c7489;
+    font-size: .9rem;
+    line-height: 1.65;
+}
+/* 6. Contact section */
+.contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: none;
+    margin: 0;
+    padding: 78px max(22px, calc((100vw - 1050px) / 2));
+    color: #493210;
+    background-color: transparent !important;
+    opacity: 1 !important;
+    background-image: none !important;
+    border-top: 0;
+}
+
+.contact:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .18;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath fill='%23e99427' d='M29 8h6v21h21v6H35v21h-6V35H8v-6h21z'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 40px 40px;
+}
+
+.contact > * {
+    position: relative;
+    z-index: 1;
+}
+
+.contact .section-heading .eyebrow,
+.contact .section-heading h2 {
+    color: #ffbb0e;
+}
+
+.contact .section-heading p {
+    color: #ffbb0e;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    background: transparent;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid rgba(68, 76, 247, .16);
+    border-radius: 14px;
+    padding: 15px 18px;
+    min-height: 76px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 5px 16px rgba(23, 36, 90, .06);
+    color: #101e49;
+    text-align: left;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(23, 36, 90, .12);
+}
+
+.contact-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-info h3,
+.contact-info p {
+    margin: 0;
+}
+
+.contact-arrow {
+    font-size: 20px;
+    color: #444cf7;
+    flex-shrink: 0;
+}
+
+.contact-card h3 {
+    margin: 0 0 4px;
+    color: #142d65;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.contact-card p {
+    margin: 0;
+    color: #64708c;
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+}
+/* 7. Footer */
+.footer {
+    padding: 30px 20px;
+    text-align: center;
+    color: #9da7bf;
+    font-size: .85rem;
+    border-top: 1px solid rgba(148, 165, 206, .12);
+}
+
+.footer .mini {
+    color: var(--amber2);
+    letter-spacing: .2em;
+}
+
+/* 8. Arabic layout adjustments */
+[dir="rtl"] .eyebrow {
+    letter-spacing: normal;
+}
+
+[dir="rtl"] .social {
+    text-align: right;
+}
+/* 9. Mobile and tablet adjustments */
+@media (max-width: 600px) {
+    .hero {
+        padding-top: 95px;
+    }
+
+    .logo {
+        width: min(92vw, 440px);
+    }
+
+    .section {
+        padding: 65px 18px;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social {
+        min-height: 100px;
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .social .symbol {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+    }
+
+    .social .symbol .social-logo {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        min-height: 30px !important;
+        max-width: 30px !important;
+        max-height: 30px !important;
+    }
+
+    .event-img.photo-slot {
+        height: 210px;
+    }
+
+    .contact {
+        padding: 62px 18px;
+        background-size: 38px 38px !important;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .contact-card {
+        padding: 13px 15px;
+        min-height: 68px;
+    }
+
+    .contact-logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hero-photo-placeholder {
+        background-position: center;
+    }
+}
